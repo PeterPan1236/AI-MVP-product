@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A practical AI knowledge hub covering model selection, agent skills, and a step-by-step MVP product roadmap."
+    />
+    <title>AI Knowledge Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="AI Knowledge Hub home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>Knowledge Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#models">Models</a>
+        <a href="#agents">Agents</a>
+        <a href="#taiwan-stocks">台股分析</a>
+        <a href="#mvp">MVP Roadmap</a>
+        <a href="#planner">Planner</a>
+        <a href="#templates">Templates</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="hero-image"
+          src="assets/ai-knowledge-hero.png"
+          alt="Illustrated AI product workspace with model cards, agent workflow nodes, and prototype screens"
+        />
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">AI product strategy, from model choice to MVP launch</p>
+          <h1 id="hero-title">Build useful AI products without wandering through the fog.</h1>
+          <p class="hero-copy">
+            A practical website for understanding AI models, designing agent skills, and
+            shipping an MVP product one validated step at a time.
+          </p>
+          <div class="hero-actions" aria-label="Hero actions">
+            <a class="button primary" href="#models">Start with model choice</a>
+            <a class="button secondary" href="#mvp">Open the MVP roadmap</a>
+          </div>
+          <div class="hero-dashboard" aria-label="Live learning progress">
+            <div>
+              <span id="heroProgress">0/8</span>
+              <small>Roadmap progress</small>
+            </div>
+            <div>
+              <span id="heroPlanStatus">No plan yet</span>
+              <small>MVP planner</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-map section-pad" aria-labelledby="quick-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">The whole map</p>
+          <h2 id="quick-title">Three decisions shape most AI products.</h2>
+        </div>
+        <div class="map-grid" aria-label="AI product decision map">
+          <article class="map-card">
+            <span class="step-number">01</span>
+            <h3>Pick the model shape</h3>
+            <p>Balance reasoning depth, latency, cost, context length, and modalities.</p>
+          </article>
+          <article class="map-card">
+            <span class="step-number">02</span>
+            <h3>Design the agent skills</h3>
+            <p>Give the model tools, retrieval, memory, guardrails, and escalation paths.</p>
+          </article>
+          <article class="map-card">
+            <span class="step-number">03</span>
+            <h3>Prove the MVP loop</h3>
+            <p>Start narrow, measure task success, and launch only what users can trust.</p>
+          </article>
+        </div>
+        <div class="knowledge-search" aria-label="Knowledge search">
+          <div class="search-controls">
+            <label for="knowledgeSearch">Search the AI product guide</label>
+            <input
+              id="knowledgeSearch"
+              type="search"
+              placeholder="Try retrieval, agent tools, voice, evals..."
+              autocomplete="off"
+            />
+          </div>
+          <div id="knowledgeResults" class="knowledge-results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="models" class="section-pad anchor-section" aria-labelledby="models-title">
+        <div class="section-heading">
+          <p class="eyebrow">AI model field guide</p>
+          <h2 id="models-title">Choose by job, not by hype.</h2>
+          <p>
+            The best model is the cheapest, fastest model that passes your actual task
+            evaluation. Upgrade only when the product case needs deeper reasoning, longer
+            context, stronger coding, richer multimodal handling, or safer tool use.
+          </p>
+        </div>
+
+        <div class="chooser" aria-label="Model recommendation helper">
+          <div>
+            <label for="useCaseSelect">What are you building?</label>
+            <select id="useCaseSelect">
+              <option value="support">Customer support copilot</option>
+              <option value="coding">Coding or data analysis assistant</option>
+              <option value="research">Research and synthesis workflow</option>
+              <option value="voice">Realtime voice or multimodal assistant</option>
+              <option value="local">Private or local-first workflow</option>
+            </select>
+          </div>
+          <output id="modelOutput" class="chooser-output" for="useCaseSelect">
+            Start with a fast multimodal model plus retrieval, then evaluate escalation to
+            a frontier model for difficult cases.
+          </output>
+        </div>
+
+        <div class="filter-bar" aria-label="Model filters">
+          <button class="filter-button active" type="button" data-model-filter="all">All</button>
+          <button class="filter-button" type="button" data-model-filter="frontier">Frontier</button>
+          <button class="filter-button" type="button" data-model-filter="fast">Fast</button>
+          <button class="filter-button" type="button" data-model-filter="multimodal">Multimodal</button>
+          <button class="filter-button" type="button" data-model-filter="retrieval">Retrieval</button>
+        </div>
+
+        <div id="modelGrid" class="model-grid">
+          <article class="model-card" data-type="frontier">
+            <p class="tag">Frontier reasoning</p>
+            <h3>Deep work, code, strategy</h3>
+            <p>
+              Use for complex planning, coding, analysis, long context synthesis, and
+              agentic tasks where mistakes are expensive.
+            </p>
+            <ul>
+              <li>OpenAI: GPT-5.5, GPT-5.4 family</li>
+              <li>Anthropic: Claude Opus 4.7, Sonnet 4.6</li>
+              <li>Google: Gemini 2.5 Pro</li>
+            </ul>
+          </article>
+          <article class="model-card" data-type="fast">
+            <p class="tag">Fast and efficient</p>
+            <h3>High-volume product flows</h3>
+            <p>
+              Use for classification, drafting, extraction, routing, lightweight chat, and
+              most first-pass MVP experiences.
+            </p>
+            <ul>
+              <li>OpenAI: GPT-5.4 mini/nano</li>
+              <li>Anthropic: Claude Haiku 4.5</li>
+              <li>Google: Gemini 2.5 Flash, Flash-Lite</li>
+            </ul>
+          </article>
+          <article class="model-card" data-type="multimodal">
+            <p class="tag">Multimodal and realtime</p>
+            <h3>Vision, voice, media</h3>
+            <p>
+              Use when the product must understand images, talk naturally, transcribe,
+              generate speech, or work inside live conversations.
+            </p>
+            <ul>
+              <li>Realtime APIs for low-latency voice</li>
+              <li>Vision-capable text models for screenshots and photos</li>
+              <li>Native image or audio models for media workflows</li>
+            </ul>
+          </article>
+          <article class="model-card" data-type="retrieval">
+            <p class="tag">Retrieval layer</p>
+            <h3>Embeddings and search</h3>
+            <p>
+              Use embeddings, vector search, and file search when the model needs product
+              docs, customer history, policies, or private knowledge.
+            </p>
+            <ul>
+              <li>Chunk and index the smallest useful source units</li>
+              <li>Return citations or source snippets in the UI</li>
+              <li>Evaluate retrieval quality separately from answer quality</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="decision-table" role="region" aria-label="Model selection checklist" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Choose</th>
+                <th>Watch for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Does the task require multi-step reasoning?</td>
+                <td>Frontier or reasoning model</td>
+                <td>Latency, output cost, overthinking simple requests</td>
+              </tr>
+              <tr>
+                <td>Is it repetitive or high-volume?</td>
+                <td>Mini, Flash, Haiku, or local model</td>
+                <td>Accuracy cliffs on edge cases</td>
+              </tr>
+              <tr>
+                <td>Does the answer depend on private knowledge?</td>
+                <td>Retrieval plus citation UX</td>
+                <td>Stale docs, noisy chunks, missing permissions</td>
+              </tr>
+              <tr>
+                <td>Can the system take action?</td>
+                <td>Tool-capable model with approvals</td>
+                <td>Prompt injection, wrong tool selection, irreversible actions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="agents" class="section-pad anchor-section contrast" aria-labelledby="agents-title">
+        <div class="section-heading">
+          <p class="eyebrow">AI agent skills</p>
+          <h2 id="agents-title">Agents are skills wrapped around a model.</h2>
+          <p>
+            A reliable agent is not just a stronger model. It is a workflow with clear
+            instructions, scoped tools, state, validation, observability, and a graceful
+            way to hand work back to a human.
+          </p>
+        </div>
+
+        <div class="skill-layout">
+          <article class="skill-card">
+            <h3>Instruction skill</h3>
+            <p>Define role, boundaries, tone, output schema, refusal rules, and success criteria.</p>
+            <span class="mini-note">Artifact: system prompt + task contract</span>
+          </article>
+          <article class="skill-card">
+            <h3>Tool-use skill</h3>
+            <p>Expose functions, APIs, files, search, code, and business actions with typed inputs.</p>
+            <span class="mini-note">Artifact: tool registry + approval policy</span>
+          </article>
+          <article class="skill-card">
+            <h3>Knowledge skill</h3>
+            <p>Retrieve docs, records, and examples with permissions, freshness, and source visibility.</p>
+            <span class="mini-note">Artifact: retrieval pipeline + citations</span>
+          </article>
+          <article class="skill-card">
+            <h3>Memory skill</h3>
+            <p>Keep only useful state: user preferences, project facts, open tasks, and past decisions.</p>
+            <span class="mini-note">Artifact: memory schema + retention policy</span>
+          </article>
+          <article class="skill-card">
+            <h3>Planning skill</h3>
+            <p>Break larger goals into steps, track progress, recover from failures, and stop when done.</p>
+            <span class="mini-note">Artifact: planner loop + stop conditions</span>
+          </article>
+          <article class="skill-card">
+            <h3>Safety skill</h3>
+            <p>Validate inputs and outputs, detect risky requests, and require review before side effects.</p>
+            <span class="mini-note">Artifact: guardrails + human review</span>
+          </article>
+        </div>
+
+        <div class="architecture" aria-label="Starter agent architecture">
+          <div class="arch-node">User goal</div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-node">Agent runtime</div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-node">Model</div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-node">Tools + MCP</div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-node">Evals + traces</div>
+        </div>
+      </section>
+
+      <section id="mvp" class="section-pad anchor-section" aria-labelledby="mvp-title">
+        <div class="section-heading">
+          <p class="eyebrow">MVP product roadmap</p>
+          <h2 id="mvp-title">Ship the smallest trustworthy loop.</h2>
+          <p>
+            Use this roadmap as a working checklist. The goal is not a huge AI platform;
+            it is one repeatable task that saves time, improves quality, or unlocks a new
+            workflow for a clear user.
+          </p>
+        </div>
+
+        <div class="roadmap" aria-label="MVP build steps">
+          <label class="road-step">
+            <input type="checkbox" data-step="1" />
+            <span class="road-index">1</span>
+            <span>
+              <strong>Pick one painful workflow.</strong>
+              Name the user, trigger, current workaround, and measurable outcome.
+            </span>
+          </label>
+          <label class="road-step">
+            <input type="checkbox" data-step="2" />
+            <span class="road-index">2</span>
+            <span>
+              <strong>Define the AI task contract.</strong>
+              Specify inputs, outputs, quality bar, forbidden behavior, and fallback.
+            </span>
+          </label>
+          <label class="road-step">
+            <input type="checkbox" data-step="3" />
+            <span class="road-index">3</span>
+            <span>
+              <strong>Collect ten real examples.</strong>
+              Include easy, normal, and ugly cases from the user's actual environment.
+            </span>
+          </label>
+          <label class="road-step">
+            <input type="checkbox" data-step="4" />
+            <span class="road-index">4</span>
+            <span>
+              <strong>Build a thin prototype.</strong>
+              Connect the UI, model call, retrieval if needed, and one visible output.
+            </span>
+          </label>
+          <label class="road-step">
+            <input type="checkbox" data-step="5" />
+            <span class="road-index">5</span>
+            <span>
+              <strong>Create an evaluation harness.</strong>
+              Score task success, latency, cost, citation quality, and human corrections.
+            </span>
+          </label>
+          <label class="road-step">
+            <input type="checkbox" data-step="6" />
+            <span class="road-index">6</span>
+            <span>
+              <strong>Add trust UX.</strong>
+              Show sources, confidence cues, edit controls, undo, and human approval points.
+            </span>
+          </label>
+          <label class="road-step">
+            <input type="checkbox" data-step="7" />
+            <span class="road-index">7</span>
+            <span>
+              <strong>Pilot with a tiny cohort.</strong>
+              Watch users work, log failures, and remove steps before adding features.
+            </span>
+          </label>
+          <label class="road-step">
+            <input type="checkbox" data-step="8" />
+            <span class="road-index">8</span>
+            <span>
+              <strong>Harden the production path.</strong>
+              Add monitoring, rate limits, privacy controls, regression tests, and support playbooks.
+            </span>
+          </label>
+        </div>
+        <p id="progressText" class="progress-text" aria-live="polite">0 of 8 steps complete.</p>
+      </section>
+
+      <section id="planner" class="section-pad anchor-section contrast" aria-labelledby="planner-title">
+        <div class="section-heading">
+          <p class="eyebrow">Dynamic MVP planner</p>
+          <h2 id="planner-title">Generate a focused build brief.</h2>
+          <p>
+            Fill in the shape of your idea and the site will create a first-pass MVP plan,
+            including the likely model path, agent skills, launch scope, and next step.
+          </p>
+        </div>
+
+        <form id="mvpPlanner" class="planner" aria-label="MVP plan generator">
+          <label>
+            Product idea
+            <input id="productIdea" name="productIdea" type="text" placeholder="AI meeting summary assistant" />
+          </label>
+          <label>
+            Target user
+            <input id="targetUser" name="targetUser" type="text" placeholder="Busy sales managers" />
+          </label>
+          <label>
+            Painful workflow
+            <input id="painPoint" name="painPoint" type="text" placeholder="Turning calls into CRM notes" />
+          </label>
+          <label>
+            Primary AI capability
+            <select id="capability" name="capability">
+              <option value="support">Support and operations copilot</option>
+              <option value="coding">Coding or data analysis</option>
+              <option value="research">Research and synthesis</option>
+              <option value="voice">Voice or multimodal assistant</option>
+              <option value="local">Private local-first workflow</option>
+            </select>
+          </label>
+          <label>
+            MVP risk
+            <select id="riskLevel" name="riskLevel">
+              <option value="medium">Medium: user can review before action</option>
+              <option value="low">Low: draft or recommendation only</option>
+              <option value="high">High: can affect money, data, or customers</option>
+            </select>
+          </label>
+          <button class="button primary" type="submit">Generate MVP brief</button>
+        </form>
+
+        <article id="planOutput" class="plan-output" aria-live="polite">
+          <p class="mini-note">Your generated plan will appear here.</p>
+        </article>
+      </section>
+
+      <section id="templates" class="section-pad anchor-section" aria-labelledby="templates-title">
+        <div class="section-heading">
+          <p class="eyebrow">Reusable templates</p>
+          <h2 id="templates-title">Copy the shape, then make it yours.</h2>
+        </div>
+
+        <div class="template-grid">
+          <article class="template-card">
+            <div class="template-head">
+              <h3>Model Evaluation Prompt</h3>
+              <button class="copy-button" data-copy-target="evalTemplate">Copy</button>
+            </div>
+            <pre id="evalTemplate"><code>Task:
+Inputs:
+Expected output:
+What counts as success:
+What must never happen:
+Latency target:
+Cost target:
+Human review trigger:
+Test cases:
+- easy:
+- normal:
+- hard:
+- adversarial:</code></pre>
+          </article>
+          <article class="template-card">
+            <div class="template-head">
+              <h3>Agent Skill Contract</h3>
+              <button class="copy-button" data-copy-target="agentTemplate">Copy</button>
+            </div>
+            <pre id="agentTemplate"><code>Agent role:
+User goal:
+Allowed tools:
+Disallowed actions:
+Knowledge sources:
+Memory rules:
+Approval points:
+Output format:
+Recovery behavior:
+Done condition:</code></pre>
+          </article>
+          <article class="template-card">
+            <div class="template-head">
+              <h3>MVP One-Page Brief</h3>
+              <button class="copy-button" data-copy-target="mvpTemplate">Copy</button>
+            </div>
+            <pre id="mvpTemplate"><code>User:
+Painful workflow:
+Current workaround:
+AI capability:
+Prototype scope:
+Data needed:
+Success metric:
+Main risk:
+Launch cohort:
+Next decision date:</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-pad sources" aria-labelledby="sources-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Source notes</p>
+          <h2 id="sources-title">Grounded in current official docs.</h2>
+          <p>
+            Model names change often. This page uses examples checked on May 18, 2026;
+            always confirm pricing, availability, and deprecation status before production.
+            <span id="dynamicUpdated"></span>
+          </p>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://platform.openai.com/docs/models">OpenAI models</a></li>
+          <li><a href="https://docs.anthropic.com/en/docs/about-claude/models/all-models">Anthropic Claude models</a></li>
+          <li><a href="https://ai.google.dev/gemini-api/docs/models">Google Gemini models</a></li>
+          <li><a href="https://platform.openai.com/docs/guides/agents-sdk/">OpenAI Agents SDK</a></li>
+          <li><a href="https://modelcontextprotocol.io/docs/learn/architecture">Model Context Protocol architecture</a></li>
+          <li><a href="https://docs.llamaindex.ai/en/stable/understanding/agent/">LlamaIndex agent overview</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>AI Knowledge Hub - A practical map for model selection, agents, and MVPs.</p>
+      <p class="footer-signature" aria-label="Signed Peter.Pan">Peter.Pan</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
